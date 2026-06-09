@@ -1,377 +1,379 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
 
-<title>TRA CỨU VI PHẠM NHÂN VIÊN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<style>
+  <title>Tra cứu vi phạm nội quy</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
-}
-
-body{
-    background:#f4f6fa;
-    padding:40px 15px;
-}
-
-.container{
-    max-width:1000px;
-    margin:auto;
-    background:#fff;
-    border-radius:24px;
-    padding:40px;
-    box-shadow:0 10px 35px rgba(0,0,0,.08);
-}
-
-h1{
-    text-align:center;
-    color:#d60000;
-    font-size:52px;
-    font-weight:800;
-    margin-bottom:35px;
-}
-
-.search-box{
-    display:flex;
-    justify-content:center;
-    gap:12px;
-    margin-bottom:35px;
-    flex-wrap:wrap;
-}
-
-input{
-    width:420px;
-    max-width:100%;
-    padding:15px 18px;
-    font-size:20px;
-    border:1px solid #d9d9d9;
-    border-radius:12px;
-    outline:none;
-}
-
-input:focus{
-    border-color:#0066cc;
-}
-
-button{
-    padding:15px 30px;
-    border:none;
-    border-radius:12px;
-    background:#0066cc;
-    color:#fff;
-    font-size:18px;
-    cursor:pointer;
-    font-weight:700;
-}
-
-button:hover{
-    background:#0055ad;
-}
-
-.card{
-    border:1px solid #e5e7eb;
-    border-radius:22px;
-    padding:25px;
-    animation:fade .3s ease;
-}
-
-@keyframes fade{
-    from{
-        opacity:0;
-        transform:translateY(10px);
-    }
-    to{
-        opacity:1;
-        transform:translateY(0);
-    }
-}
-
-.name{
-    font-size:34px;
-    color:#003b7a;
-    font-weight:800;
-    margin-bottom:25px;
-}
-
-.info-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-    gap:15px;
-    margin-bottom:25px;
-}
-
-.box{
-    background:#fafafa;
-    border:1px solid #e5e7eb;
-    border-radius:14px;
-    padding:16px;
-}
-
-.box b{
-    display:block;
-    font-size:17px;
-    margin-bottom:8px;
-}
-
-.violation{
-    background:#fff5f5;
-    border-left:6px solid #e60000;
-    border-radius:14px;
-    padding:18px;
-    margin-bottom:18px;
-}
-
-.violation h3{
-    color:#e60000;
-    margin-bottom:10px;
-    font-size:24px;
-}
-
-.violation p{
-    line-height:1.7;
-    font-size:18px;
-}
-
-.cancu{
-    background:#eef4ff;
-    border-left:6px solid #0066cc;
-    border-radius:14px;
-    padding:18px;
-    margin-bottom:20px;
-}
-
-.cancu-title{
-    font-size:24px;
-    font-weight:800;
-    color:#003b7a;
-    margin-bottom:12px;
-}
-
-.cancu-content{
-    line-height:1.8;
-    white-space:pre-wrap;
-    font-size:18px;
-    color:#222;
-}
-
-.status{
-    display:inline-block;
-    padding:10px 24px;
-    border-radius:50px;
-    color:#fff;
-    font-weight:700;
-    font-size:15px;
-}
-
-.done{
-    background:#09a84f;
-}
-
-.pending{
-    background:#d60000;
-}
-
-.notfound{
-    text-align:center;
-    color:#d60000;
-    font-size:22px;
-    font-weight:600;
-    padding:20px;
-}
-
-.footer{
-    text-align:center;
-    margin-top:30px;
-    color:#888;
-    font-size:14px;
-}
-
-@media(max-width:768px){
-
-    h1{
-        font-size:36px;
+  <style>
+    body {
+      margin: 0;
+      background: #f4f6fb;
+      font-family: "Be Vietnam Pro", sans-serif;
+      color: #1f2937;
     }
 
-    .container{
-        padding:20px;
+    .container {
+      max-width: 980px;
+      margin: 40px auto;
+      background: #ffffff;
+      padding: 38px 44px;
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
     }
 
-    .name{
-        font-size:28px;
+    h1 {
+      text-align: center;
+      color: #e00000;
+      font-size: 44px;
+      font-weight: 900;
+      margin: 0 0 34px;
+      text-transform: uppercase;
     }
 
-    .violation h3,
-    .cancu-title{
-        font-size:20px;
+    .search-box {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
     }
 
-}
+    .search-box input {
+      width: 360px;
+      padding: 16px 20px;
+      border: 1px solid #d7dce3;
+      border-radius: 10px;
+      font-size: 18px;
+      outline: none;
+    }
 
-</style>
+    .search-box button {
+      background: #006fd6;
+      color: #ffffff;
+      border: 2px solid #000000;
+      border-radius: 10px;
+      padding: 0 30px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .card {
+      border: 1px solid #dfe4ea;
+      border-radius: 18px;
+      padding: 24px;
+      background: #ffffff;
+    }
+
+    .name {
+      color: #004285;
+      font-size: 34px;
+      margin: 0 0 24px;
+      font-weight: 800;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .info-box {
+      border: 1px solid #dfe4ea;
+      border-radius: 12px;
+      padding: 16px;
+      background: #ffffff;
+      min-height: 66px;
+    }
+
+    .info-box strong {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 10px;
+      color: #111827;
+    }
+
+    .info-box span {
+      font-size: 15px;
+      color: #374151;
+    }
+
+    .total-box {
+      border-left: 6px solid #e00000;
+      background: #fff6f6;
+    }
+
+    .total-box span {
+      color: #e00000;
+      font-size: 26px;
+      font-weight: 900;
+    }
+
+    .violation-item {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .violation-title {
+      color: #004285;
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .error-box {
+      background: #fff3f3;
+      border-left: 6px solid #e00000;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .error-box h3 {
+      color: #e00000;
+      font-size: 24px;
+      margin: 0 0 14px;
+      font-weight: 900;
+    }
+
+    .error-box p {
+      font-size: 16px;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .reason-box {
+      background: #edf4ff;
+      border-left: 6px solid #006fd6;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .reason-box h3 {
+      color: #004285;
+      font-size: 24px;
+      margin: 0 0 18px;
+      font-weight: 900;
+    }
+
+    .reason-box p {
+      font-size: 16px;
+      line-height: 1.7;
+      white-space: pre-line;
+      margin: 0;
+    }
+
+    .status {
+      display: inline-block;
+      background: #08a64b;
+      color: #ffffff;
+      padding: 10px 24px;
+      border-radius: 999px;
+      font-weight: bold;
+      margin-top: 4px;
+    }
+
+    .not-found {
+      text-align: center;
+      color: #e00000;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .loading {
+      text-align: center;
+      color: #004285;
+      font-size: 18px;
+      margin-bottom: 20px;
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        margin: 16px;
+        padding: 24px 18px;
+      }
+
+      h1 {
+        font-size: 30px;
+      }
+
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .search-box input {
+        width: 100%;
+      }
+
+      .search-box button {
+        width: 100%;
+        padding: 14px 20px;
+      }
+    }
+  </style>
 </head>
 
 <body>
+  <div class="container">
+    <h1>Tra cứu vi phạm nội quy</h1>
 
-<div class="container">
+    <div class="search-box">
+      <input
+        type="text"
+        id="maNV"
+        placeholder="Nhập mã nhân viên, ví dụ: AG.SX.00103"
+        onkeydown="if(event.key === 'Enter') traCuu();"
+      >
+      <button onclick="traCuu()">Tra cứu</button>
+    </div>
 
-<h1>TRA CỨU VI PHẠM NHÂN VIÊN</h1>
+    <div id="loading" class="loading">Đang tải dữ liệu...</div>
 
-<div class="search-box">
+    <div id="result"></div>
+  </div>
 
-<input
-type="text"
-id="manv"
-placeholder="Nhập mã nhân viên (VD: AG.SX.00103)"
-onkeypress="if(event.key==='Enter') traCuu()">
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbzPl9NTZymyZRwQFqUPu58c-Gyj9lAbFB3xB3fXJPoBmEi8p8fKEbyD3mKl9YI2DbMNEQ/exec";
 
-<button onclick="traCuu()">
-Tra cứu
-</button>
+    let DATA = [];
 
-</div>
+    const loadingBox = document.getElementById("loading");
+    const resultBox = document.getElementById("result");
 
-<div id="result"></div>
+    loadingBox.style.display = "block";
 
-<div class="footer">
-Hệ thống tra cứu vi phạm nội bộ
-</div>
+    fetch(API_URL)
+      .then(res => res.json())
+      .then(data => {
+        DATA = data || [];
+        loadingBox.style.display = "none";
+      })
+      .catch(error => {
+        loadingBox.style.display = "none";
+        resultBox.innerHTML = `
+          <div class="card">
+            <p class="not-found">Không tải được dữ liệu. Vui lòng thử lại sau.</p>
+          </div>
+        `;
+        console.error("Lỗi tải dữ liệu:", error);
+      });
 
-</div>
+    function traCuu() {
+      const keyword = document.getElementById("maNV").value.trim().toUpperCase();
 
-<script>
+      if (!keyword) {
+        resultBox.innerHTML = `
+          <div class="card">
+            <p class="not-found">Vui lòng nhập mã nhân viên để tra cứu.</p>
+          </div>
+        `;
+        return;
+      }
 
-const API =
-"https://script.google.com/macros/s/AKfycby9yfaJ_daL3s02VzLPZ7nn0D8Lg3LWzZaE1OhPVuJtKZV8NBvyk62BKsGGfAGS9BYgfg/exec";
+      const results = DATA.filter(item =>
+        String(item.maNV || "").trim().toUpperCase() === keyword
+      );
 
-async function traCuu(){
+      if (results.length === 0) {
+        resultBox.innerHTML = `
+          <div class="card">
+            <p class="not-found">Không tìm thấy thông tin vi phạm.</p>
+          </div>
+        `;
+        return;
+      }
 
-const maNV =
-document.getElementById("manv")
-.value
-.trim()
-.toUpperCase();
+      const nv = results[0];
 
-if(!maNV){
-alert("Vui lòng nhập mã nhân viên");
-return;
-}
+      let html = `
+        <div class="card">
+          <h2 class="name">${escapeHtml(nv.hoTen)}</h2>
 
-const result =
-document.getElementById("result");
+          <div class="info-grid">
+            <div class="info-box">
+              <strong>Mã nhân viên</strong>
+              <span>${escapeHtml(nv.maNV)}</span>
+            </div>
 
-result.innerHTML =
-'<div style="text-align:center;padding:20px">Đang tải dữ liệu...</div>';
+            <div class="info-box">
+              <strong>Chức vụ</strong>
+              <span>${escapeHtml(nv.chucVu)}</span>
+            </div>
 
-try{
+            <div class="info-box">
+              <strong>Phòng ban</strong>
+              <span>${escapeHtml(nv.phongBan)}</span>
+            </div>
 
-const response = await fetch(API);
-const data = await response.json();
+            <div class="info-box total-box">
+              <strong>Tổng số lỗi vi phạm</strong>
+              <span>${results.length}</span>
+            </div>
+          </div>
+      `;
 
-const item =
-data.find(x =>
-x.maNV &&
-x.maNV.toUpperCase() === maNV
-);
+      results.forEach((item, index) => {
+        html += `
+          <div class="violation-item">
+            <div class="violation-title">Lần vi phạm ${index + 1}</div>
 
-if(!item){
+            <div class="info-grid">
+              <div class="info-box">
+                <strong>Ngày vi phạm</strong>
+                <span>${escapeHtml(item.ngay)}</span>
+              </div>
 
-result.innerHTML =
-'<div class="notfound">Không tìm thấy dữ liệu nhân viên!</div>';
+              <div class="info-box">
+                <strong>Địa điểm</strong>
+                <span>${escapeHtml(item.diaDiem)}</span>
+              </div>
 
-return;
-}
+              <div class="info-box">
+                <strong>Thời gian xử lý</strong>
+                <span>${escapeHtml(item.thoiGianXL)}</span>
+              </div>
+            </div>
 
-let statusClass =
-(item.ghiChu || "")
-.toLowerCase()
-.includes("đã xử lý")
-? "done"
-: "pending";
+            <div class="error-box">
+              <h3>LỖI VI PHẠM</h3>
+              <p>${escapeHtml(item.loiViPham)}</p>
+            </div>
 
-result.innerHTML = `
+            <div class="reason-box">
+              <h3>CĂN CỨ XỬ LÝ</h3>
+              <p>${escapeHtml(item.canCu)}</p>
+            </div>
 
-<div class="card">
+            <div class="status">
+              ${escapeHtml(item.ghiChu || item.trangThai || "Chưa cập nhật")}
+            </div>
+          </div>
+        `;
+      });
 
-<div class="name">
-${item.hoTen || ""}
-</div>
+      html += `</div>`;
+      resultBox.innerHTML = html;
+    }
 
-<div class="info-grid">
-
-<div class="box">
-<b>Mã nhân viên</b>
-${item.maNV || ""}
-</div>
-
-<div class="box">
-<b>Chức vụ</b>
-${item.chucVu || ""}
-</div>
-
-<div class="box">
-<b>Phòng ban</b>
-${item.phongBan || ""}
-</div>
-
-<div class="box">
-<b>Ngày vi phạm</b>
-${item.ngay || ""}
-</div>
-
-<div class="box">
-<b>Địa điểm</b>
-${item.diaDiem || ""}
-</div>
-
-</div>
-
-<div class="violation">
-
-<h3>LỖI VI PHẠM</h3>
-
-<p>${item.loiViPham || "Không có dữ liệu"}</p>
-
-</div>
-
-<div class="cancu">
-
-<div class="cancu-title">
-CĂN CỨ XỬ LÝ
-</div>
-
-<div class="cancu-content">
-${item.canCu || "Chưa cập nhật"}
-</div>
-
-</div>
-
-<span class="status ${statusClass}">
-${item.ghiChu || "Chưa cập nhật"}
-</span>
-
-</div>
-
-`;
-
-}
-catch(error){
-
-result.innerHTML =
-'<div class="notfound">Không kết nối được dữ liệu!</div>';
-
-console.log(error);
-
-}
-
-}
-
-</script>
-
+    function escapeHtml(value) {
+      if (value === null || value === undefined) return "";
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+  </script>
 </body>
 </html>
